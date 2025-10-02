@@ -1,0 +1,116 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:local="clr-namespace:Hw1"
+             x:Class="Hw1.MainPage">
+    <ContentPage.Resources>
+        <local:RoundValueConverter x:Key="RoundConverter" />
+    </ContentPage.Resources>
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30"
+            Spacing="25">
+
+            <Label
+                Text="Заполните анкету"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1" />
+
+            <VerticalStackLayout
+                Spacing="10">
+                <Label
+                    Text="Фамилия"
+                    HorizontalTextAlignment="Start" />
+                <Entry 
+                    x:Name="SurnameEntry" 
+                    Placeholder="Введите фамилию" 
+                    IsSpellCheckEnabled="True" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Spacing="10">
+                <Label
+                    Text="Имя"
+                    HorizontalTextAlignment="Start" />
+                <Entry 
+                    x:Name="NameEntry" 
+                    Placeholder="Введите имя" 
+                    IsSpellCheckEnabled="True" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Spacing="10">
+                <Label
+                    Text="Отчество"
+                    HorizontalTextAlignment="Start" />
+                <Entry 
+                    x:Name="PatronymicEntry"
+                    Placeholder="Введите отчество" 
+                    IsSpellCheckEnabled="True" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Spacing="10">
+                <Label
+                    Text="Возраст"
+                    HorizontalTextAlignment="Start" />
+                <Slider
+                    Value="{Binding Source={x:Reference AgeStepper}, Path=Value, Converter={StaticResource RoundConverter}}"
+                    Maximum="{Binding Source={x:Reference AgeStepper}, Path=Maximum}" />
+                <HorizontalStackLayout 
+                    Spacing="10">
+                    <Stepper
+                        x:Name="AgeStepper"
+                        Increment="1"
+                        Maximum="128" />
+                    <Entry
+                        x:Name="AgeEntry"
+                        Text="{Binding Source={x:Reference AgeStepper}, Path=Value}"
+                        Keyboard="Numeric" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Spacing="10">
+                <Label
+                    Text="Номер телефона"
+                    HorizontalTextAlignment="Start" />
+                <Entry 
+                    x:Name="PhoneEntry"
+                    Placeholder="Введите номер телефона" 
+                    Keyboard="Telephone"
+                    TextChanged="OnPhoneEntryTextChanged" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Spacing="10"
+                RadioButtonGroup.GroupName="Gender">
+                <Label
+                    Text="Пол"
+                    HorizontalTextAlignment="Start" />
+
+                <RadioButton x:Name="MaleRadioBtn" Content="Мужской" />
+                <RadioButton x:Name="FemaleRadioBtn" Content="Женский" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout
+                Spacing="10">
+                <Label 
+                    VerticalOptions="Center" 
+                    Text="Согласен с условиями" />
+                <Switch 
+                    x:Name="TermsSwitch"
+                    VerticalOptions="Center" />
+            </VerticalStackLayout>
+
+            <Button
+                x:Name="SendBtn"
+                Text="Отправить" 
+                Clicked="OnSendClicked"
+                HorizontalOptions="Fill"
+                IsEnabled="{Binding Source={x:Reference TermsSwitch}, Path=IsToggled}" />
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
